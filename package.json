@@ -43,9 +43,9 @@
       "buildResources": "build"
     },
     "win": {
-      "target": "dir",
+      "target": "nsis",
       "icon": "build/icon.png",
-      "signAndEditExecutable": false,
+      "signAndEditExecutable": true,
       "executableName": "Echiquier"
     },
     "nsis": {

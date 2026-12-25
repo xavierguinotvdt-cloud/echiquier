@@ -8,23 +8,26 @@ on:
 jobs:
   build:
     strategy:
+      fail-fast: false
       matrix:
         os: [windows-latest, macos-latest]
     runs-on: ${{ matrix.os }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with:
           node-version: 22
       - run: npm ci
       - run: npm run bundle
       - name: Installeur Windows
         if: runner.os == 'Windows'
-        run: npx electron-builder --win nsis --x64 -c.win.signAndEditExecutable=true --publish never
+        shell: bash
+        run: npx electron-builder --win nsis --x64 --publish never
       - name: Image disque macOS
         if: runner.os == 'macOS'
         env:
           CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+        shell: bash
         run: npx electron-builder --mac dmg --universal --publish never
       - uses: actions/upload-artifact@v4
         with:
