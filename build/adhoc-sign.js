@@ -4,6 +4,7 @@ const { execFileSync } = require('child_process');
 const path = require('path');
 exports.default = async function (context) {
   if (context.electronPlatformName !== 'darwin') return;
+  if (context.appOutDir.endsWith('-temp')) return; // on ne signe que l'application universelle finale
   const app = path.join(context.appOutDir, `${context.packager.appInfo.productFilename}.app`);
   console.log('  • signature ad hoc', app);
   execFileSync('codesign', ['--force', '--deep', '--sign', '-', app], { stdio: 'inherit' });
