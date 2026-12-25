@@ -1,6 +1,6 @@
 {
   "name": "echiquier",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Logiciel d'échecs personnel : jouer, analyser, s'entraîner",
   "main": "main.js",
   "scripts": {
@@ -65,7 +65,10 @@
       ],
       "category": "public.app-category.board-games",
       "icon": "build/icon.png",
-      "artifactName": "Echiquier-${version}.dmg"
+      "artifactName": "Echiquier-${version}.dmg",
+      "identity": "-",
+      "hardenedRuntime": false,
+      "gatekeeperAssess": false
     }
   }
 }
