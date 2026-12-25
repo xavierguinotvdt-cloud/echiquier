@@ -1,6 +1,6 @@
 {
   "name": "echiquier",
-  "version": "0.1.3",
+  "version": "0.1.4",
   "description": "Logiciel d'échecs personnel : jouer, analyser, s'entraîner",
   "main": "main.js",
   "scripts": {
@@ -23,10 +23,10 @@
     "resedit": "^3.1.1",
     "stockfish": "^16.0.0"
   },
-  "productName": "Échiquier",
+  "productName": "Echiquier",
   "build": {
     "appId": "fr.guinot.echiquier",
-    "productName": "Échiquier",
+    "productName": "Echiquier",
     "files": [
       "main.js",
       "preload.js",
@@ -68,7 +68,11 @@
       "artifactName": "Echiquier-${version}-Mac-${arch}.dmg",
       "identity": null,
       "hardenedRuntime": false,
-      "gatekeeperAssess": false
+      "gatekeeperAssess": false,
+      "extendInfo": {
+        "CFBundleDisplayName": "Échiquier",
+        "CFBundleName": "Échiquier"
+      }
     },
     "afterPack": "build/adhoc-sign.js"
   }
