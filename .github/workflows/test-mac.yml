@@ -1,0 +1,39 @@
+name: Tester le démarrage sur Mac
+
+on:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npm run bundle
+      - name: Empaqueter
+        shell: bash
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+        run: npx electron-builder --mac dir --arm64 --publish never
+      - name: Lancer l'application empaquetée
+        shell: bash
+        run: |
+          ls release
+          APP=$(ls -d release/mac*/*.app | head -1); echo "$APP"
+          plutil -p "$APP/Contents/Info.plist" | head -40
+          codesign -dv "$APP" 2>&1 || true
+          export ELECTRON_ENABLE_LOGGING=1 ELECTRON_ENABLE_STACK_DUMPING=1
+          ( "$APP/Contents/MacOS/Echiquier" --enable-logging=stderr --v=0 > run.log 2>&1 & echo $! > pid )
+          sleep 20
+          echo "---- journal ----"; cat run.log | head -200
+          if kill -0 $(cat pid) 2>/dev/null; then echo "L'APPLICATION TOURNE TOUJOURS"; kill $(cat pid); else echo "L'APPLICATION S'EST ARRÊTÉE"; fi
+      - name: Lancer Electron nu avec le code (sans empaquetage)
+        shell: bash
+        run: |
+          ( ./node_modules/electron/dist/Electron.app/Contents/MacOS/Electron . --enable-logging=stderr > dev.log 2>&1 & echo $! > pid2 )
+          sleep 20
+          head -100 dev.log
+          if kill -0 $(cat pid2) 2>/dev/null; then echo "ELECTRON NU TOURNE"; kill $(cat pid2); else echo "ELECTRON NU S'EST ARRÊTÉ"; fi
