@@ -73,7 +73,7 @@ function settingsView(root) {
         h('div', {}, h('button', { class: 'btn danger', onclick: reset }, 'Remettre l\'entraînement à zéro'))),
       h('section', { class: 'panel', style: { padding: '20px', display: 'flex', flexDirection: 'column', gap: '8px', lineHeight: '1.5' } },
         h('div', { class: 'label' }, 'À propos'),
-        h('div', {}, 'Échiquier 0.1.2 (bêta) — logiciel d\'échecs personnel, fonctionne sans Internet.'),
+        h('div', {}, 'Échiquier 0.1.3 (bêta) — logiciel d\'échecs personnel, fonctionne sans Internet.'),
         h('div', { class: 'muted', style: { fontSize: '13px' } },
           'Moteur Stockfish 16 (licence GPL v3, stockfishchess.org) en WebAssembly via stockfish.js. Échiquier interactif chessground (GPL v3, lichess.org). Règles chess.js (licence BSD). Noms d\'ouvertures : base lichess chess-openings (domaine public, CC0). Pièces « cburnett » (licence GPL v2+). Problèmes tactiques générés et vérifiés avec Stockfish.'))));
   root.append(view);

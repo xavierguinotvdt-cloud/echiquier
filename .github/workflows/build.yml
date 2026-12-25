@@ -31,7 +31,7 @@ jobs:
         shell: bash
         env:
           CSC_IDENTITY_AUTO_DISCOVERY: 'false'
-        run: npx electron-builder --mac dmg --universal --publish never
+        run: npx electron-builder --mac dmg --x64 --arm64 --publish never
       - name: Version
         id: v
         shell: bash
@@ -44,7 +44,7 @@ jobs:
           prerelease: true
           body: |
             Installeur Windows : Echiquier-Setup-${{ steps.v.outputs.version }}.exe
-            Mac (Intel et Apple Silicon) : Echiquier-${{ steps.v.outputs.version }}.dmg — au premier lancement, clic droit › Ouvrir.
+            Mac Intel : Echiquier-${{ steps.v.outputs.version }}-Mac-x64.dmg · Mac puce Apple (M1 et suivants) : Echiquier-${{ steps.v.outputs.version }}-Mac-arm64.dmg — au premier lancement : Réglages Système › Confidentialité et sécurité › Ouvrir quand même.
           files: |
             release/*.exe
             release/*.dmg
