@@ -9,7 +9,7 @@ Jouer contre Stockfish, analyser ses parties, s'entraîner. Fonctionne entièrem
 3. Au premier lancement, Windows peut afficher « Windows a protégé votre ordinateur » (le logiciel n'est pas signé) : cliquer sur **Informations complémentaires**, puis **Exécuter quand même**.
 4. Pour un raccourci : clic droit sur `Echiquier.exe` › **Épingler à la barre des tâches** (ou **Envoyer vers › Bureau**).
 
-Vos parties, réglages et progrès d'entraînement sont enregistrés dans `%APPDATA%\Échiquier` : ils sont conservés lors des mises à jour.
+Vos parties, réglages et progrès d'entraînement sont enregistrés dans `%APPDATA%\Echiquier (sur Mac : ~/Library/Application Support/Echiquier)` : ils sont conservés lors des mises à jour.
 
 ## Installer sur Mac (et obtenir un vrai installeur Windows)
 

@@ -12,18 +12,17 @@
   "keywords": [],
   "author": "Xavier Guinot",
   "license": "GPL-3.0-or-later",
-  "dependencies": {
-    "chess.js": "^1.4.0",
-    "chessground": "^9.2.1",
-    "esbuild": "^0.28.2",
-    "stockfish": "^16.0.0"
-  },
+  "dependencies": {},
   "devDependencies": {
     "@fontsource/inter": "^5.3.2",
     "@fontsource/space-grotesk": "^5.3.1",
     "electron": "^33.4.11",
     "electron-builder": "^25.1.8",
-    "resedit": "^3.1.1"
+    "resedit": "^3.1.1",
+    "chess.js": "^1.4.0",
+    "chessground": "^9.2.1",
+    "esbuild": "^0.28.2",
+    "stockfish": "^16.0.0"
   },
   "productName": "Échiquier",
   "build": {
