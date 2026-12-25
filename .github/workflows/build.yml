@@ -5,6 +5,9 @@ on:
   push:
     tags: ['v*']
 
+permissions:
+  contents: write
+
 jobs:
   build:
     strategy:
@@ -25,14 +28,23 @@ jobs:
         run: npx electron-builder --win nsis --x64 --publish never
       - name: Image disque macOS
         if: runner.os == 'macOS'
+        shell: bash
         env:
           CSC_IDENTITY_AUTO_DISCOVERY: 'false'
-        shell: bash
         run: npx electron-builder --mac dmg --universal --publish never
-      - uses: actions/upload-artifact@v4
+      - name: Version
+        id: v
+        shell: bash
+        run: echo "version=$(node -p "require('./package.json').version")" >> "$GITHUB_OUTPUT"
+      - name: Publier dans « Releases »
+        uses: softprops/action-gh-release@v2
         with:
-          name: echiquier-${{ runner.os }}
-          path: |
+          tag_name: v${{ steps.v.outputs.version }}
+          name: Échiquier ${{ steps.v.outputs.version }}
+          prerelease: true
+          body: |
+            Installeur Windows : Echiquier-Setup-${{ steps.v.outputs.version }}.exe
+            Mac (Intel et Apple Silicon) : Echiquier-${{ steps.v.outputs.version }}.dmg — au premier lancement, clic droit › Ouvrir.
+          files: |
             release/*.exe
             release/*.dmg
-          if-no-files-found: error
