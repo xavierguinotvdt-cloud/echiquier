@@ -10,7 +10,6 @@ protocol.registerSchemesAsPrivileged([
 
 // Le nom accentué de l'application ne doit pas apparaître dans l'en-tête User-Agent
 app.commandLine.appendSwitch('disable-component-update');
-app.setName('Échiquier');
 app.setPath('userData', path.join(app.getPath('appData'), 'Echiquier'));
 app.userAgentFallback = app.userAgentFallback.replace(/[^\x20-\x7e]+/g, 'E');
 

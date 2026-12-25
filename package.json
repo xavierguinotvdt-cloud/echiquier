@@ -1,6 +1,6 @@
 {
   "name": "echiquier",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "description": "Logiciel d'échecs personnel : jouer, analyser, s'entraîner",
   "main": "main.js",
   "scripts": {
@@ -70,8 +70,7 @@
       "hardenedRuntime": false,
       "gatekeeperAssess": false,
       "extendInfo": {
-        "CFBundleDisplayName": "Échiquier",
-        "CFBundleName": "Échiquier"
+        "CFBundleDisplayName": "Échiquier"
       }
     },
     "afterPack": "build/adhoc-sign.js"
