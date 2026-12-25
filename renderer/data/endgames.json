@@ -1,0 +1,92 @@
+[
+ {
+  "id": "km-dame",
+  "title": "Mat avec la dame",
+  "fen": "8/8/8/4k3/8/8/8/3QK3 w - - 0 1",
+  "side": "w",
+  "goal": "win",
+  "level": "Facile",
+  "maxMoves": 30,
+  "desc": "Mate le roi noir avec ta dame et ton roi. Repousse-le vers un bord en gardant ta dame à distance de cavalier, puis amène ton roi. Attention au pat !"
+ },
+ {
+  "id": "km-tour",
+  "title": "Mat avec la tour",
+  "fen": "8/8/8/4k3/8/8/8/R3K3 w - - 0 1",
+  "side": "w",
+  "goal": "win",
+  "level": "Facile",
+  "maxMoves": 40,
+  "desc": "Coupe le roi adverse rangée après rangée avec ta tour, et rapproche ton roi pour prendre l'opposition."
+ },
+ {
+  "id": "carre",
+  "title": "La règle du carré",
+  "fen": "7k/8/8/8/p7/8/8/4K3 w - - 0 1",
+  "side": "w",
+  "goal": "draw",
+  "level": "Facile",
+  "hold": 12,
+  "desc": "Ton roi doit rattraper le pion a avant qu'il ne devienne dame. Un seul chemin fonctionne : trouve-le."
+ },
+ {
+  "id": "kp-gagne",
+  "title": "Roi et pion : gagner",
+  "fen": "4k3/8/4K3/4P3/8/8/8/8 w - - 0 1",
+  "side": "w",
+  "goal": "win",
+  "level": "Moyen",
+  "maxMoves": 30,
+  "desc": "Ton roi est devant son pion, sur la 6e rangée : cette finale se gagne toujours. Fais avancer le pion jusqu'à la dame, puis mate."
+ },
+ {
+  "id": "kp-nulle",
+  "title": "Roi et pion : tenir la nulle",
+  "fen": "8/8/8/4k3/8/8/4P3/4K3 b - - 0 1",
+  "side": "b",
+  "goal": "draw",
+  "level": "Moyen",
+  "hold": 25,
+  "desc": "Tu as les noirs. Place ton roi devant le pion blanc et garde l'opposition : les blancs ne pourront pas gagner."
+ },
+ {
+  "id": "lucena",
+  "title": "Position de Lucena",
+  "fen": "1K1k4/1P6/8/8/8/8/r7/2R5 w - - 0 1",
+  "side": "w",
+  "goal": "win",
+  "level": "Difficile",
+  "maxMoves": 40,
+  "desc": "La finale de tours gagnante la plus célèbre. Écarte d'abord le roi noir, puis construis le « pont » avec ta tour pour abriter ton roi des échecs."
+ },
+ {
+  "id": "philidor",
+  "title": "Défense Philidor",
+  "fen": "4k3/8/r7/4PK2/8/8/8/7R b - - 0 1",
+  "side": "b",
+  "goal": "draw",
+  "level": "Difficile",
+  "hold": 30,
+  "desc": "Tu as les noirs. Garde ta tour sur la 6e rangée tant que le pion n'avance pas. Dès qu'il avance, va donner des échecs au roi blanc par derrière."
+ },
+ {
+  "id": "dame-pion",
+  "title": "Dame contre pion",
+  "fen": "6K1/8/8/8/8/8/3pk3/7Q w - - 0 1",
+  "side": "w",
+  "goal": "win",
+  "level": "Difficile",
+  "maxMoves": 40,
+  "desc": "Le pion noir va promouvoir. Avec des échecs et des clouages, oblige le roi noir à se placer devant son pion, puis rapproche ton roi."
+ },
+ {
+  "id": "km-fous",
+  "title": "Mat avec les deux fous",
+  "fen": "8/8/8/4k3/8/8/8/2B1KB2 w - - 0 1",
+  "side": "w",
+  "goal": "win",
+  "level": "Expert",
+  "maxMoves": 50,
+  "desc": "Les deux fous côte à côte font un mur infranchissable. Repousse le roi noir vers un coin, puis mate avec l'aide de ton roi."
+ }
+]

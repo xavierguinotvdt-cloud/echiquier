@@ -1,0 +1,72 @@
+{
+  "name": "echiquier",
+  "version": "0.1.0",
+  "description": "Logiciel d'échecs personnel : jouer, analyser, s'entraîner",
+  "main": "main.js",
+  "scripts": {
+    "bundle": "esbuild src/app.js --bundle --outfile=renderer/app.js --format=iife --target=chrome120",
+    "start": "npm run bundle && electron .",
+    "dist:win": "npm run bundle && electron-builder --win nsis --x64",
+    "dist:mac": "npm run bundle && electron-builder --mac dmg"
+  },
+  "keywords": [],
+  "author": "Xavier Guinot",
+  "license": "GPL-3.0-or-later",
+  "dependencies": {
+    "chess.js": "^1.4.0",
+    "chessground": "^9.2.1",
+    "esbuild": "^0.28.2",
+    "stockfish": "^16.0.0"
+  },
+  "devDependencies": {
+    "@fontsource/inter": "^5.3.2",
+    "@fontsource/space-grotesk": "^5.3.1",
+    "electron": "^33.4.11",
+    "electron-builder": "^25.1.8",
+    "resedit": "^3.1.1"
+  },
+  "productName": "Échiquier",
+  "build": {
+    "appId": "fr.guinot.echiquier",
+    "productName": "Échiquier",
+    "files": [
+      "main.js",
+      "preload.js",
+      "renderer/**/*",
+      "package.json",
+      "!renderer/**/*.map"
+    ],
+    "asarUnpack": [
+      "renderer/engine/**"
+    ],
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "win": {
+      "target": "dir",
+      "icon": "build/icon.png",
+      "signAndEditExecutable": false,
+      "executableName": "Echiquier"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "artifactName": "Echiquier-Setup-${version}.exe",
+      "shortcutName": "Échiquier"
+    },
+    "mac": {
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "universal"
+          ]
+        }
+      ],
+      "category": "public.app-category.board-games",
+      "icon": "build/icon.png",
+      "artifactName": "Echiquier-${version}.dmg"
+    }
+  }
+}
