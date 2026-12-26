@@ -37,3 +37,14 @@ npm run dist:mac   # image disque Mac (sur Mac)
 - Noms d'ouvertures : lichess chess-openings (CC0)
 - Problèmes tactiques générés et vérifiés avec Stockfish
 - Ce logiciel : GPL v3 ou ultérieure
+
+## Sur iPhone et Android (version web installable)
+
+Adresse : https://xavierguinotvdt-cloud.github.io/echiquier/
+
+- **iPhone / iPad** : ouvrir l'adresse dans **Safari**, bouton **Partager**, puis **« Sur l'écran d'accueil »**.
+- **Android** : ouvrir l'adresse dans **Chrome**, menu **⋮**, puis **« Installer l'application »** (ou « Ajouter à l'écran d'accueil »).
+
+Au premier lancement, l'application télécharge environ 42 Mo (le moteur Stockfish et son réseau neuronal) : à faire de préférence en Wi-Fi. Elle fonctionne ensuite sans Internet. Les parties et la progression restent sur le téléphone ; pour passer une partie d'un appareil à l'autre, utiliser l'export puis l'import PGN.
+
+La version web est publiée automatiquement à chaque envoi sur la branche `main` (fichier `.github/workflows/pages.yml`).

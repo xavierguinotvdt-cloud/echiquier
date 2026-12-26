@@ -1,13 +1,14 @@
 {
   "name": "echiquier",
-  "version": "0.1.5",
+  "version": "0.2.0",
   "description": "Logiciel d'échecs personnel : jouer, analyser, s'entraîner",
   "main": "main.js",
   "scripts": {
-    "bundle": "esbuild src/app.js --bundle --outfile=renderer/app.js --format=iife --target=chrome130",
+    "bundle": "esbuild src/app.js --bundle --outfile=renderer/app.js --format=iife --target=chrome110,safari15,firefox115",
     "start": "npm run bundle && electron .",
     "dist:win": "npm run bundle && electron-builder --win nsis --x64",
-    "dist:mac": "npm run bundle && electron-builder --mac dmg"
+    "dist:mac": "npm run bundle && electron-builder --mac dmg",
+    "build:web": "npm run bundle && node tools/build_web.mjs"
   },
   "keywords": [],
   "author": "Xavier Guinot",

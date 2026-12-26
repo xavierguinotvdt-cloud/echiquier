@@ -67,8 +67,8 @@ export function gamesView(root) {
   const selSrc = h('select', { 'aria-label': 'Filtrer par origine', onchange: (e) => { fSrc = e.target.value; renderTable(); } },
     h('option', { value: 'all' }, 'Toutes les parties'), h('option', { value: 'jeu' }, 'Contre l\'ordinateur'), h('option', { value: 'import' }, 'Importées'));
 
-  const tableBox = h('div', { class: 'panel', style: { flex: '1', overflow: 'auto', minWidth: '0' } });
-  const preview = h('aside', { class: 'panel', style: { width: '340px', flex: 'none', padding: '18px', display: 'flex', flexDirection: 'column', gap: '14px' } });
+  const tableBox = h('div', { class: 'panel games-table', style: { flex: '1', overflow: 'auto', minWidth: '0' } });
+  const preview = h('aside', { class: 'panel games-preview', style: { width: '340px', flex: 'none', padding: '18px', display: 'flex', flexDirection: 'column', gap: '14px' } });
   let mini = null;
 
   view.append(
@@ -78,7 +78,7 @@ export function gamesView(root) {
         h('button', { class: 'btn ghost', onclick: fileExport }, 'Exporter en PGN'),
         h('button', { class: 'btn primary', onclick: fileImport }, 'Importer des parties (PGN)'))),
     h('div', { style: { display: 'flex', gap: '10px', flexWrap: 'wrap' } }, search, selRes, selSrc),
-    h('div', { style: { display: 'flex', gap: '20px', minHeight: '0', height: 'calc(100vh - 220px)' } }, tableBox, preview));
+    h('div', { class: 'games-split', style: { display: 'flex', gap: '20px', minHeight: '0', height: 'calc(100vh - 220px)' } }, tableBox, preview));
 
   function renderTable() {
     const list = filtered();

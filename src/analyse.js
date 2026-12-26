@@ -18,9 +18,9 @@ export function analyseView(root, params = {}) {
   let destroyed = false;
   let running = false;
 
-  const view = h('div', { class: 'view' });
+  const view = h('div', { class: 'view ana' });
   root.append(view);
-  const left = h('div', { style: { display: 'flex', gap: '10px', alignItems: 'flex-start' } });
+  const left = h('div', { class: 'ana-left', style: { display: 'flex', gap: '10px', alignItems: 'flex-start' } });
   const evalbar = h('div', { class: 'evalbar', role: 'img', 'aria-label': 'Barre d\'évaluation' });
   const evalWhite = h('div', { class: 'white', style: { height: '50%' } });
   const evalTxt = h('div', { class: 'txt' });

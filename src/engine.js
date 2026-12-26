@@ -1,4 +1,5 @@
 // Enveloppe du moteur Stockfish (WebAssembly, dans un Worker)
+const MOBILE = typeof navigator !== 'undefined' && /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
 export class Engine {
   constructor(name = 'moteur') {
     this.name = name;
@@ -25,7 +26,7 @@ export class Engine {
   async _init() {
     this.send('uci');
     await this.wait((l) => l === 'uciok');
-    this.send('setoption name Hash value 64');
+    this.send(`setoption name Hash value ${MOBILE ? 16 : 64}`);
     this.send('isready');
     await this.wait((l) => l === 'readyok');
   }

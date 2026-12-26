@@ -167,3 +167,50 @@ table.games tr.row.sel{background:#262b35}
 .view.train{--board:min(600px, calc(100vh - 150px), calc(100vw - 880px));gap:22px}
 .view.train .side{width:300px!important}
 .view.train .modes{width:210px}
+
+/* ===== Téléphone (iPhone, Android) ===== */
+@media (max-width: 760px){
+  html,body{font-size:14px;-webkit-text-size-adjust:100%;overscroll-behavior:none}
+  #app{flex-direction:column;height:100dvh}
+  #view{order:1;height:auto;flex:1;min-height:0;padding-top:env(safe-area-inset-top);-webkit-overflow-scrolling:touch}
+  #nav{order:2;width:100%;flex-direction:row;padding:4px 2px calc(4px + env(safe-area-inset-bottom));gap:0;border-right:none;border-top:1px solid #262a31}
+  #nav .brand,#nav .spacer{display:none}
+  .nav-item{flex:1;min-width:0;flex-direction:column;gap:3px;padding:6px 0;font-size:11px;justify-content:center;text-align:center;border-radius:8px;min-height:50px}
+  .nav-item:hover{background:none}
+  .nav-item.active{background:none}
+  .nav-item svg{width:22px;height:22px}
+  .view{flex-direction:column;align-items:stretch;justify-content:flex-start!important;padding:12px;gap:12px}
+
+  :root{--board:min(calc(100vw - 24px), 560px)}
+  .view.train{--board:min(calc(100vw - 24px), 560px)}
+  .board-col{align-items:center;gap:8px}
+  .player{height:40px}
+  .clock{font-size:22px;min-width:84px;padding:3px 10px}
+  .avatar{width:36px;height:36px}
+  .side,.side.wide,.view.train .side{width:100%!important;max-width:none;min-width:0}
+  .game-panel{height:auto}
+  .moves{max-height:150px;font-size:14px}
+  .coach{font-size:13px;min-height:0}
+  .actions{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .btn.icon{width:auto;min-width:56px;flex:1}
+  h1{font-size:24px}
+  /* Analyse : barre d'évaluation plus fine */
+  .view.ana{--board:min(calc(100vw - 46px), 540px)}
+  .ana-left{gap:8px!important;justify-content:center}
+  .view.ana .evalbar{width:14px}
+  .view.ana .evalbar .txt{display:none}
+  /* Mes parties : liste puis aperçu */
+  .games-split{flex-direction:column;height:auto!important}
+  .games-table{max-height:55vh}
+  .games-preview{width:auto!important}
+  table.games{font-size:13px}
+  table.games th,table.games td{padding:9px 6px}
+  /* Entraînement : modes en bandeau */
+  .modes{width:100%!important;flex-direction:row;overflow-x:auto;gap:8px;padding-bottom:2px}
+  .modes>.label{display:none}
+  .mode{flex:none;width:170px;padding:10px 12px}
+  .banner{height:40px}
+  .stat .n{font-size:22px}
+  #toast{bottom:calc(76px + env(safe-area-inset-bottom));max-width:calc(100vw - 32px)}
+  .promo-btn{width:60px;height:60px;font-size:44px}
+}
